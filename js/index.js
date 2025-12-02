@@ -1,60 +1,68 @@
 "use strict";
+
 const questions = [
-  { expr: "true + true", correct: "2" },
-  { expr: "false + true", correct: "1" },
-  { expr: "true && false", correct: "false" },
-  { expr: "true || false", correct: "true" },
-  { expr: "5 / 2", correct: "2" },
-  { expr: "5 / 2.0", correct: "2.5" },
-  { expr: "5.0 / 2", correct: "2.5" },
-  { expr: "5 % 2", correct: "1" },
-  { expr: "10 % 3", correct: "1" },
-  { expr: "3 + 4 * 2", correct: "11" },
-  { expr: "(3 + 4) * 2", correct: "14" },
-  { expr: "'A' + 1", correct: "66" },
-  { expr: "'A' + 'B'", correct: "131" },
-  { expr: "'0' + 5", correct: "53" },
-  { expr: "10 / 4", correct: "2" },
-  { expr: "10 / 4.0", correct: "2.5" },
-  { expr: "10 * 0.5", correct: "5" },
-  { expr: "2 * 3 + 4", correct: "10" },
-  { expr: "2 + 3 * 4", correct: "14" },
-  { expr: "8 / 3", correct: "2" },
-  { expr: "10 - 4 * 2", correct: "2" },
-  { expr: "(10 - 4) * 2", correct: "12" },
-  { expr: "5 > 3", correct: "true" },
-  { expr: "5 < 3", correct: "false" },
-  { expr: "5 >= 5", correct: "true" },
-  { expr: "7 == 7", correct: "true" },
-  { expr: "7 != 8", correct: "true" },
-  { expr: "true + false", correct: "1" },
-  { expr: "false * 5", correct: "0" },
-  { expr: "!true", correct: "false" },
-  { expr: "!false", correct: "true" },
-  { expr: "3 > 2 && 2 > 1", correct: "true" },
-  { expr: "3 > 2 && 2 < 1", correct: "false" },
-  { expr: "3 > 2 || 2 < 1", correct: "true" },
-  { expr: "(3 > 2) + (2 < 1)", correct: "1" },
-  { expr: "5 + 0.5", correct: "5.5" },
-  { expr: "5 + (int)2.8", correct: "7" },
-  { expr: "(int)3.9 + (int)2.1", correct: "5" },
-  { expr: "(double)5 / 2", correct: "2.5" },
-  { expr: "(int)(5 / 2.0)", correct: "2" },
-  { expr: "sizeof(char)", correct: "1" },
-  { expr: "sizeof(long long)", correct: "8" },
-  { expr: "sizeof(double)", correct: "8" },
-  { expr: "5 + 2 * 3 - 4", correct: "7" },
-  { expr: "(5 + 2) * (3 - 4)", correct: "-7" },
-  { expr: "10 / (2 + 3)", correct: "2" },
-  { expr: "10 % (3 + 2)", correct: "0" },
-  { expr: "(1 + 2 + 3 + 4) / 4", correct: "2" },
+  { expr: "int arr[5]; sizeof(arr) / sizeof(arr[0])", correct: "5" },
+  { expr: "int arr[3] = {1,2,3}; arr[0]", correct: "1" },
+  { expr: "int arr[3] = {1,2,3}; arr[2]", correct: "3" },
+  { expr: "int arr[4] = {10,20,30,40}; arr[1] + arr[3]", correct: "60" },
+  { expr: "int arr[5] = {1,2,3,4,5}; arr[4] - arr[0]", correct: "4" },
+  { expr: "int arr[5] = {1,2,3,4,5}; sizeof(arr)", correct: "20" },
+  { expr: "char a[4] = {'a','b','c','d'}; sizeof(a)", correct: "4" },
+  { expr: "int arr[10]; sizeof(arr)", correct: "40" },
+  { expr: "int arr[5] = {10,20,30,40,50}; arr[1] * arr[3]", correct: "800" },
+  { expr: "int arr[3] = {5,6,7}; arr[0] + arr[1] + arr[2]", correct: "18" },
+  { expr: "int arr[4] = {2,4,6,8}; arr[3] / 2", correct: "4" },
+  { expr: "int arr[4] = {2,4,6,8}; arr[2] % 5", correct: "1" },
+  { expr: "int arr[3] = {1,2,3}; arr[5]", correct: "undefined" },
+  { expr: "int arr[3] = {1,2,3}; sizeof(arr) / sizeof(int)", correct: "3" },
+  { expr: 'char arr[6] = "Hello"; arr[0]', correct: "H" },
+  { expr: 'char arr[6] = "Hello"; arr[4]', correct: "o" },
+  { expr: 'char arr[6] = "Hello"; arr[5]', correct: "0" },
+  { expr: "int arr[5] = {1,2,3}; arr[3]", correct: "0" },
+  { expr: "int arr[5] = {1,2,3}; arr[4]", correct: "0" },
+  { expr: "int arr[5] = {0}; arr[2]", correct: "0" },
+  { expr: "int arr[5] = {1,2,3,4,5}; *(arr + 2)", correct: "3" },
+  { expr: "int arr[5] = {1,2,3,4,5}; *(arr + 4)", correct: "5" },
+  { expr: "int arr[5] = {1,2,3,4,5}; *(arr + 0)", correct: "1" },
+  { expr: "int arr[4] = {4,3,2,1}; arr[0] > arr[3]", correct: "true" },
+  { expr: "int arr[4] = {4,3,2,1}; arr[1] < arr[2]", correct: "false" },
+  { expr: "int arr[4] = {4,3,2,1}; arr[1] == 3", correct: "true" },
+  { expr: "int arr[3] = {9,8,7}; arr[0] - arr[2]", correct: "2" },
+  { expr: "int arr[3] = {9,8,7}; arr[2] * arr[1]", correct: "56" },
+  { expr: "int arr[3] = {2,4,8}; arr[2] / arr[0]", correct: "4" },
+  { expr: "int arr[3] = {2,4,8}; arr[1] % arr[0]", correct: "0" },
+  {
+    expr: "int arr[4] = {1,1,1,1}; arr[0] + arr[1] + arr[2] + arr[3]",
+    correct: "4",
+  },
+  { expr: "int arr[5] = {1,2,3,4,5}; sizeof(arr[2])", correct: "4" },
+  { expr: "char arr[10]; sizeof(arr)", correct: "10" },
+  { expr: "double arr[4]; sizeof(arr)", correct: "32" },
+  { expr: "double arr[4]; sizeof(arr) / sizeof(double)", correct: "4" },
+  { expr: "int arr[2] = {10,20}; (arr[0] + arr[1]) / 2", correct: "15" },
+  { expr: "int arr[5] = {1,3,5,7,9}; arr[1] + arr[3]", correct: "10" },
+  { expr: "int arr[5] = {1,3,5,7,9}; arr[4] - arr[2]", correct: "4" },
+  { expr: "int arr[5] = {5,4,3,2,1}; arr[0] > arr[4]", correct: "true" },
+  { expr: "int arr[5] = {5,4,3,2,1}; arr[2] == 3", correct: "true" },
 ];
 
 let current = 0;
 let correctCount = 0;
 let wrongCount = 0;
-let timeLeft = 60;
+let timeLeft = 300; // 5 хвилин
 let timerId;
+
+// Функція перемішування
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("timer").textContent = timeLeft;
+});
 
 function startTimer() {
   timerId = setInterval(() => {
@@ -113,6 +121,7 @@ function endGame() {
   document.querySelector("button").style.display = "none";
 }
 
-// Старт гри
+// ✨ Старт гри
+shuffle(questions); // перемішуємо — повторів нема
 showQuestion();
 startTimer();
